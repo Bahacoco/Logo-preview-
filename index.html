@@ -5,220 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Custom Coconut Logo Preview</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background-color: #f7f5f0;
-      color: #2c241b;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 18px 14px 40px;
-    }
-
-    h1 {
-      font-size: 1.35rem;
-      margin-bottom: 4px;
-      text-align: center;
-    }
-
-    p.subtitle {
-      font-size: 0.88rem;
-      color: #6b5e4f;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-
-    /* Main Preview Container (Matches 3:4 Portrait Photo Ratio) */
-    .preview-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-      aspect-ratio: 3 / 4;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
-      background-color: #e5dec9;
-      margin-bottom: 18px;
-    }
-
-    .product-bg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Shared Style for All 10 Coconut Logo Zones */
-    .logo-zone {
-      position: absolute;
-      width: 13.5%;
-      height: 9.5%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      pointer-events: none;
-      mix-blend-mode: multiply;
-      opacity: 0.86;
-      transform-origin: center center;
-    }
-
-    /* Exact Coordinates for Your 10-Coconut Pyramid (1 - 2 - 3 - 4 Rows) */
-    /* Row 1 (Top - 1 Coconut) */
-    .coco-1  { top: 41.0%; left: 41.5%; --rot: -6deg; }
-
-    /* Row 2 (2 Coconuts) */
-    .coco-2  { top: 57.5%; left: 29.0%; --rot: 7deg; }
-    .coco-3  { top: 52.8%; left: 57.5%; --rot: -4deg; }
-
-    /* Row 3 (3 Coconuts) */
-    .coco-4  { top: 67.8%; left: 24.5%; --rot: 7deg; }
-    .coco-5  { top: 67.2%; left: 49.5%; --rot: 3deg; }
-    .coco-6  { top: 68.5%; left: 73.5%; --rot: -2deg; }
-
-    /* Row 4 (Bottom - 4 Coconuts) */
-    .coco-7  { top: 83.2%; left: 11.2%; --rot: -6deg; }
-    .coco-8  { top: 82.0%; left: 38.5%; --rot: -4deg; }
-    .coco-9  { top: 82.5%; left: 63.0%; --rot: -5deg; }
-    .coco-10 { top: 81.8%; left: 90.0%; --rot: -5deg; }
-
-    .logo-text {
-      font-size: 0.56rem;
-      font-weight: 800;
-      color: #362010;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      word-break: break-word;
-      line-height: 1.05;
-    }
-
-    .logo-img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      display: none;
-      filter: sepia(100%) hue-rotate(340deg) saturate(300%) brightness(42%);
-    }
-
-    /* Controls Card */
-    .controls {
-      width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      padding: 16px;
-      border-radius: 16px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
-
-    label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-      display: block;
-    }
-
-    input[type="text"],
-    select {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #dcd5c9;
-      border-radius: 10px;
-      font-size: 0.98rem;
-      outline: none;
-    }
-
-    input[type="text"]:focus {
-      border-color: #5c3d24;
-    }
-
-    .upload-btn {
-      display: inline-block;
-      width: 100%;
-      padding: 11px;
-      background-color: #f0ebe1;
-      color: #3a2312;
-      text-align: center;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      border: 1px dashed #b5a895;
-    }
-
-    input[type="file"] {
-      display: none;
-    }
-
-    .row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .row > div {
-      flex: 1;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: #5c3d24;
-      margin-top: 6px;
-    }
-
-    .reset-btn {
-      background: none;
-      border: none;
-      color: #8c7b68;
-      font-size: 0.82rem;
-      text-decoration: underline;
-      cursor: pointer;
-      margin-top: 2px;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: #f7f5f0; color: #2c241b; display: flex; flex-direction: column; align-items: center; padding: 18px 14px 40px; }
+    h1 { font-size: 1.35rem; margin-bottom: 4px; text-align: center; }
+    p.subtitle { font-size: 0.88rem; color: #6b5e4f; margin-bottom: 16px; text-align: center; }
+    .preview-wrapper { position: relative; width: 100%; max-width: 420px; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14); background-color: #e5dec9; margin-bottom: 18px; }
+    .product-bg { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .logo-zone { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; mix-blend-mode: multiply; opacity: 0.9; transform-origin: center center; overflow: hidden; }
+    .coco-1  { top: 41.2%; left: 41.2%; width: 14.5%; height: 11.5%; --rot: -5deg; }
+    .coco-2  { top: 57.5%; left: 28.0%; width: 10.5%; height: 10.0%; --rot: 6deg; }
+    .coco-3  { top: 53.0%; left: 57.8%; width: 14.5%; height: 11.0%; --rot: -4deg; }
+    .coco-4  { top: 67.8%; left: 23.2%; width: 9.8%;  height: 9.5%;  --rot: 6deg; }
+    .coco-5  { top: 67.5%; left: 49.5%; width: 12.5%; height: 10.5%; --rot: 2deg; }
+    .coco-6  { top: 68.5%; left: 73.2%; width: 13.0%; height: 10.5%; --rot: -2deg; }
+    .coco-7  { top: 83.2%; left: 10.2%; width: 9.5%;  height: 9.5%;  --rot: -5deg; }
+    .coco-8  { top: 82.0%; left: 38.2%; width: 12.2%; height: 10.5%; --rot: -4deg; }
+    .coco-9  { top: 82.5%; left: 62.5%; width: 12.0%; height: 9.5%;  --rot: -5deg; }
+    .coco-10 { top: 81.8%; left: 90.2%; width: 9.2%;  height: 9.5%;  --rot: -5deg; }
+    .logo-text { font-size: 0.54rem; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; word-break: break-word; overflow-wrap: break-word; line-height: 1.05; width: 100%; color: #241105; text-shadow: 0 0 2px rgba(125, 62, 16, 0.75), 0 0 4px rgba(168, 92, 28, 0.45), 0 1px 0 rgba(255, 245, 225, 0.45); }
+    .logo-text.ink-style { color: #1c1917; text-shadow: none; opacity: 0.85; }
+    .logo-img { max-width: 95%; max-height: 95%; object-fit: contain; display: none; filter: sepia(100%) hue-rotate(342deg) saturate(420%) brightness(34%) contrast(135%) drop-shadow(0 0 1.5px rgba(130, 65, 18, 0.65)); }
+    .logo-img.ink-style { filter: grayscale(100%) contrast(140%) brightness(35%); }
+    .controls { width: 100%; max-width: 420px; background: #ffffff; padding: 16px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; gap: 13px; }
+    label { font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; display: block; }
+    input[type="text"], select { width: 100%; padding: 11px 12px; border: 1px solid #dcd5c9; border-radius: 10px; font-size: 0.98rem; outline: none; background-color: #fff; }
+    input[type="text"]:focus { border-color: #5c3d24; }
+    .upload-btn { display: inline-block; width: 100%; padding: 11px; background-color: #f0ebe1; color: #3a2312; text-align: center; border-radius: 10px; font-weight: 600; font-size: 0.92rem; cursor: pointer; border: 1px dashed #b5a895; }
+    input[type="file"] { display: none; }
+    .row { display: flex; gap: 10px; }
+    .row > div { flex: 1; }
+    input[type="range"] { width: 100%; accent-color: #5c3d24; margin-top: 6px; }
+    .reset-btn { background: none; border: none; color: #8c7b68; font-size: 0.82rem; text-decoration: underline; cursor: pointer; margin-top: 2px; }
   </style>
 </head>
 <body>
-
   <h1>Preview Your Brand</h1>
   <p class="subtitle">Type your name or upload your logo across all 10 coconuts</p>
-
-  <!-- 10-Coconut Pyramid Preview Area -->
   <div class="preview-wrapper">
     <img class="product-bg" src="IMG_5360.jpeg" alt="10 Coconut Pyramid Background" />
-
-    <!-- Row 1 (1 Coconut) -->
     <div class="logo-zone coco-1"><div class="logo-text">YOUR LOGO</div><img class="logo-img" /></div>
-
-    <!-- Row 2 (2 Coconuts) -->
     <div class="logo-zone coco-2"><div class="logo-text">YOUR LOGO</div><img class="logo-img" /></div>
     <div class="logo-zone coco-3"><div class="logo-text">YOUR LOGO</div><img class="logo-img" /></div>
-
-    <!-- Row 3 (3 Coconuts) -->
     <div class="logo-zone coco-4"><div class="logo-text">YOUR LOGO</div><img class="logo-img" /></div>
     <div class="logo-zone coco-5"><div class="logo-text">YOUR LOGO</div><img class="logo-img" /></div>
     <div class="logo-zone coco-6"><div class="logo-text">YOUR LOGO</div><img class="logo-img" /></div>
-
-    <!-- Row 4 (4 Coconuts) -->
     <div class="logo-zone coco-7"><div class="logo-text">YOUR LOGO</div><img class="logo-img" /></div>
     <div class="logo-zone coco-8"><div class="logo-text">YOUR LOGO</div><img class="logo-img" /></div>
     <div class="logo-zone coco-9"><div class="logo-text">YOUR LOGO</div><img class="logo-img" /></div>
     <div class="logo-zone coco-10"><div class="logo-text">YOUR LOGO</div><img class="logo-img" /></div>
   </div>
-
-  <!-- Interactive Controls -->
   <div class="controls">
     <div>
       <label for="text-input">Type Brand Name / Event Text</label>
       <input type="text" id="text-input" placeholder="e.g. CABO WEDDING 2026" maxlength="20" />
     </div>
-
     <div class="row">
       <div>
         <label for="font-select">Font Style</label>
@@ -230,27 +70,33 @@
         </select>
       </div>
       <div>
-        <label for="size-slider">Logo Size</label>
-        <input type="range" id="size-slider" min="65" max="145" value="100" />
+        <label for="finish-select">Branding Finish</label>
+        <select id="finish-select">
+          <option value="burn">🔥 Fire-Burned Brand</option>
+          <option value="ink">🖋️ Dark Ink Stamp</option>
+        </select>
       </div>
     </div>
-
-    <div>
-      <label>Or Upload Your Logo (PNG / JPG)</label>
-      <label for="file-input" class="upload-btn">📁 Choose Logo File</label>
-      <input type="file" id="file-input" accept="image/*" />
+    <div class="row">
+      <div>
+        <label for="size-slider">Logo Size</label>
+        <input type="range" id="size-slider" min="65" max="135" value="100" />
+      </div>
+      <div>
+        <label>Or Upload Logo</label>
+        <label for="file-input" class="upload-btn">📁 PNG / JPG</label>
+        <input type="file" id="file-input" accept="image/*" />
+      </div>
     </div>
-
     <button class="reset-btn" id="reset-btn">Reset to Default</button>
   </div>
-
   <script>
     const textInput = document.getElementById("text-input");
     const fontSelect = document.getElementById("font-select");
+    const finishSelect = document.getElementById("finish-select");
     const sizeSlider = document.getElementById("size-slider");
     const fileInput = document.getElementById("file-input");
     const resetBtn = document.getElementById("reset-btn");
-
     const logoZones = document.querySelectorAll(".logo-zone");
     const logoTexts = document.querySelectorAll(".logo-text");
     const logoImages = document.querySelectorAll(".logo-img");
@@ -262,60 +108,66 @@
       });
     }
 
-    // Set initial positions and rotations for all 10 coconuts
+    function autoFitText(text) {
+      const len = text.length;
+      let baseSize = 0.54;
+      if (len > 16) baseSize = 0.38;
+      else if (len > 12) baseSize = 0.44;
+      else if (len > 9) baseSize = 0.48;
+      logoTexts.forEach((txt) => {
+        const isNarrow = txt.parentElement.classList.contains("coco-2") ||
+                         txt.parentElement.classList.contains("coco-4") ||
+                         txt.parentElement.classList.contains("coco-7") ||
+                         txt.parentElement.classList.contains("coco-10");
+        txt.style.fontSize = (isNarrow ? baseSize * 0.85 : baseSize) + "rem";
+      });
+    }
+
     updateTransforms(1);
 
-    // Update text live across all 10 coconuts
     textInput.addEventListener("input", (e) => {
       const val = e.target.value.trim() || "YOUR LOGO";
       logoImages.forEach((img) => (img.style.display = "none"));
-      logoTexts.forEach((txt) => {
-        txt.style.display = "block";
-        txt.textContent = val;
-      });
+      logoTexts.forEach((txt) => { txt.style.display = "block"; txt.textContent = val; });
+      autoFitText(val);
     });
 
-    // Update font across all 10 coconuts
     fontSelect.addEventListener("change", (e) => {
       logoTexts.forEach((txt) => (txt.style.fontFamily = e.target.value));
     });
 
-    // Update size across all 10 coconuts
+    finishSelect.addEventListener("change", (e) => {
+      const isInk = e.target.value === "ink";
+      logoTexts.forEach((txt) => txt.classList.toggle("ink-style", isInk));
+      logoImages.forEach((img) => img.classList.toggle("ink-style", isInk));
+    });
+
     sizeSlider.addEventListener("input", (e) => {
       updateTransforms(e.target.value / 100);
     });
 
-    // Upload custom logo image across all 10 coconuts
     fileInput.addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = function (event) {
         logoTexts.forEach((txt) => (txt.style.display = "none"));
-        logoImages.forEach((img) => {
-          img.src = event.target.result;
-          img.style.display = "block";
-        });
+        logoImages.forEach((img) => { img.src = event.target.result; img.style.display = "block"; });
       };
       reader.readAsDataURL(file);
     });
 
-    // Reset all 10 coconuts
     resetBtn.addEventListener("click", () => {
       textInput.value = "";
       fileInput.value = "";
       sizeSlider.value = 100;
       fontSelect.value = "sans-serif";
-      logoTexts.forEach((txt) => {
-        txt.style.fontFamily = "sans-serif";
-        txt.textContent = "YOUR LOGO";
-        txt.style.display = "block";
-      });
-      logoImages.forEach((img) => (img.style.display = "none"));
+      finishSelect.value = "burn";
+      logoTexts.forEach((txt) => { txt.style.fontFamily = "sans-serif"; txt.textContent = "YOUR LOGO"; txt.style.display = "block"; txt.classList.remove("ink-style"); });
+      autoFitText("YOUR LOGO");
+      logoImages.forEach((img) => { img.style.display = "none"; img.classList.remove("ink-style"); });
       updateTransforms(1);
     });
   </script>
-
 </body>
 </html>
