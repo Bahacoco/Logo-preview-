@@ -11,21 +11,60 @@
     p.subtitle { font-size: 0.88rem; color: #6b5e4f; margin-bottom: 16px; text-align: center; }
     .preview-wrapper { position: relative; width: 100%; max-width: 420px; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14); background-color: #e5dec9; margin-bottom: 18px; }
     .product-bg { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .logo-zone { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; mix-blend-mode: multiply; opacity: 0.9; transform-origin: center center; overflow: hidden; }
+    .logo-zone { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; mix-blend-mode: multiply; opacity: 0.92; transform-origin: center center; overflow: hidden; }
+
+    /* Adjusted Coordinates: Left-Side Coconuts Pulled Right & Narrowed Strictly to White Zone */
     .coco-1  { top: 41.2%; left: 41.2%; width: 14.5%; height: 11.5%; --rot: -5deg; }
-    .coco-2  { top: 57.5%; left: 28.0%; width: 10.5%; height: 10.0%; --rot: 6deg; }
+    .coco-2  { top: 57.5%; left: 30.2%; width: 9.2%;  height: 10.0%; --rot: 6deg; }
     .coco-3  { top: 53.0%; left: 57.8%; width: 14.5%; height: 11.0%; --rot: -4deg; }
-    .coco-4  { top: 67.8%; left: 23.2%; width: 9.8%;  height: 9.5%;  --rot: 6deg; }
+    .coco-4  { top: 67.8%; left: 25.4%; width: 8.6%;  height: 9.5%;  --rot: 6deg; }
     .coco-5  { top: 67.5%; left: 49.5%; width: 12.5%; height: 10.5%; --rot: 2deg; }
     .coco-6  { top: 68.5%; left: 73.2%; width: 13.0%; height: 10.5%; --rot: -2deg; }
-    .coco-7  { top: 83.2%; left: 10.2%; width: 9.5%;  height: 9.5%;  --rot: -5deg; }
+    .coco-7  { top: 83.2%; left: 12.5%; width: 8.4%;  height: 9.5%;  --rot: -5deg; }
     .coco-8  { top: 82.0%; left: 38.2%; width: 12.2%; height: 10.5%; --rot: -4deg; }
     .coco-9  { top: 82.5%; left: 62.5%; width: 12.0%; height: 9.5%;  --rot: -5deg; }
-    .coco-10 { top: 81.8%; left: 90.2%; width: 9.2%;  height: 9.5%;  --rot: -5deg; }
-    .logo-text { font-size: 0.54rem; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; word-break: break-word; overflow-wrap: break-word; line-height: 1.05; width: 100%; color: #241105; text-shadow: 0 0 2px rgba(125, 62, 16, 0.75), 0 0 4px rgba(168, 92, 28, 0.45), 0 1px 0 rgba(255, 245, 225, 0.45); }
-    .logo-text.ink-style { color: #1c1917; text-shadow: none; opacity: 0.85; }
-    .logo-img { max-width: 95%; max-height: 95%; object-fit: contain; display: none; filter: sepia(100%) hue-rotate(342deg) saturate(420%) brightness(34%) contrast(135%) drop-shadow(0 0 1.5px rgba(130, 65, 18, 0.65)); }
-    .logo-img.ink-style { filter: grayscale(100%) contrast(140%) brightness(35%); }
+    .coco-10 { top: 81.8%; left: 89.2%; width: 8.8%;  height: 9.5%;  --rot: -5deg; }
+
+    /* Authentic Fire-Branded / Heat-Scorched Effect */
+    .logo-text {
+      font-size: 0.54rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      line-height: 1.05;
+      width: 100%;
+      color: #1f0d03;
+      filter: url(#burn-iron);
+      text-shadow:
+        0 0 1.5px rgba(95, 42, 8, 0.9),
+        0 0 3.5px rgba(158, 82, 20, 0.65),
+        0 0 6px rgba(195, 115, 40, 0.35),
+        0 1px 0 rgba(255, 245, 225, 0.4);
+    }
+
+    /* Optional Clean Ink Stamp Style */
+    .logo-text.ink-style {
+      color: #1c1917;
+      filter: none;
+      text-shadow: none;
+      opacity: 0.85;
+    }
+
+    .logo-img {
+      max-width: 95%;
+      max-height: 95%;
+      object-fit: contain;
+      display: none;
+      filter: url(#burn-iron) sepia(100%) hue-rotate(342deg) saturate(450%) brightness(30%) contrast(145%)
+              drop-shadow(0 0 2px rgba(130, 65, 18, 0.75));
+    }
+
+    .logo-img.ink-style {
+      filter: grayscale(100%) contrast(140%) brightness(35%);
+    }
+
     .controls { width: 100%; max-width: 420px; background: #ffffff; padding: 16px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; gap: 13px; }
     label { font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; display: block; }
     input[type="text"], select { width: 100%; padding: 11px 12px; border: 1px solid #dcd5c9; border-radius: 10px; font-size: 0.98rem; outline: none; background-color: #fff; }
@@ -39,8 +78,20 @@
   </style>
 </head>
 <body>
+
+  <!-- Hidden SVG Filter for Realistic Fibrous Branding-Iron Scorch Texture -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;">
+    <defs>
+      <filter id="burn-iron" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.18 0.45" numOctaves="2" seed="3" result="grain" />
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <h1>Preview Your Brand</h1>
   <p class="subtitle">Type your name or upload your logo across all 10 coconuts</p>
+
   <div class="preview-wrapper">
     <img class="product-bg" src="IMG_5360.jpeg" alt="10 Coconut Pyramid Background" />
     <div class="logo-zone coco-1"><div class="logo-text">YOUR LOGO</div><img class="logo-img" /></div>
@@ -54,6 +105,7 @@
     <div class="logo-zone coco-9"><div class="logo-text">YOUR LOGO</div><img class="logo-img" /></div>
     <div class="logo-zone coco-10"><div class="logo-text">YOUR LOGO</div><img class="logo-img" /></div>
   </div>
+
   <div class="controls">
     <div>
       <label for="text-input">Type Brand Name / Event Text</label>
@@ -90,6 +142,7 @@
     </div>
     <button class="reset-btn" id="reset-btn">Reset to Default</button>
   </div>
+
   <script>
     const textInput = document.getElementById("text-input");
     const fontSelect = document.getElementById("font-select");
@@ -111,15 +164,15 @@
     function autoFitText(text) {
       const len = text.length;
       let baseSize = 0.54;
-      if (len > 16) baseSize = 0.38;
-      else if (len > 12) baseSize = 0.44;
-      else if (len > 9) baseSize = 0.48;
+      if (len > 16) baseSize = 0.36;
+      else if (len > 12) baseSize = 0.42;
+      else if (len > 9) baseSize = 0.47;
       logoTexts.forEach((txt) => {
         const isNarrow = txt.parentElement.classList.contains("coco-2") ||
                          txt.parentElement.classList.contains("coco-4") ||
                          txt.parentElement.classList.contains("coco-7") ||
                          txt.parentElement.classList.contains("coco-10");
-        txt.style.fontSize = (isNarrow ? baseSize * 0.85 : baseSize) + "rem";
+        txt.style.fontSize = (isNarrow ? baseSize * 0.80 : baseSize) + "rem";
       });
     }
 
@@ -151,23 +204,3 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function (event) {
-        logoTexts.forEach((txt) => (txt.style.display = "none"));
-        logoImages.forEach((img) => { img.src = event.target.result; img.style.display = "block"; });
-      };
-      reader.readAsDataURL(file);
-    });
-
-    resetBtn.addEventListener("click", () => {
-      textInput.value = "";
-      fileInput.value = "";
-      sizeSlider.value = 100;
-      fontSelect.value = "sans-serif";
-      finishSelect.value = "burn";
-      logoTexts.forEach((txt) => { txt.style.fontFamily = "sans-serif"; txt.textContent = "YOUR LOGO"; txt.style.display = "block"; txt.classList.remove("ink-style"); });
-      autoFitText("YOUR LOGO");
-      logoImages.forEach((img) => { img.style.display = "none"; img.classList.remove("ink-style"); });
-      updateTransforms(1);
-    });
-  </script>
-</body>
-</html>
