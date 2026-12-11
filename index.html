@@ -63,6 +63,8 @@
   .wa-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:14px;background:#255731;color:#fff;border:none;border-radius:12px;font-size:.95rem;font-weight:600;letter-spacing:.3px;cursor:pointer;box-shadow:0 4px 14px rgba(37,87,49,.24)}
   .note-foot{font-size:.72rem;color:#7a6d5f;text-align:center;line-height:1.45}
   .reset-btn{background:none;border:none;color:#8c7b68;font-size:.78rem;text-decoration:underline;cursor:pointer;align-self:center}
+.ahorro-tag{font-size:.73rem;color:#95d5a6;font-weight:600;margin-top:3px;text-align:right}
+
 </style>
 </head>
 <body>
@@ -254,14 +256,17 @@
     }else if(stampType==="house"){
       stampText="Sellos de la casa (Enviar catálogo por WhatsApp)";
     }
+       const baseUnit = Number(activeCard.dataset.p1);
+    const currentUnit = currentTier === 3 ? Number(activeCard.dataset.p3) : currentTier === 2 ? Number(activeCard.dataset.p2) : baseUnit;
+    const bonoSello = (stampType === "custom" && q >= 100) ? 1100 : 0;
+    const ahorroTotal = ((baseUnit - currentUnit) * q) + bonoSello;
+    const total = ((currentUnit * q) + stampCost).toLocaleString();
 
-    const currentUnit=currentTier===3?Number(activeCard.dataset.p3):currentTier===2?Number(activeCard.dataset.p2):Number(activeCard.dataset.p1);
-    const total=((currentUnit*q)+stampCost).toLocaleString();
+    qtyDisplay.textContent = `${q} cocos`;
+    selectedPkgLabel.textContent = `${activeCard.dataset.name} • ${q} cocos ($${currentUnit} c/u)`;
+    stampSummaryLine.textContent = stampText;
+    totalPrice.innerHTML = `$${total} MXN` + (ahorroTotal > 0 ? `<div class="ahorro-tag">Ahorras $${ahorroTotal.toLocaleString()} MXN</div>` : "");
 
-    qtyDisplay.textContent=`${q} cocos`;
-    selectedPkgLabel.textContent=`${activeCard.dataset.name} • ${q} cocos ($${currentUnit} c/u)`;
-    stampSummaryLine.textContent=stampText;
-    totalPrice.textContent=`$${total} MXN`;
   }
 
   updateTransforms(1);updateQuote(false);
