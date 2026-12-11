@@ -7,15 +7,11 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   body{background:#f7f5f0;color:#2c241b;display:flex;flex-direction:column;align-items:center;padding:24px 14px 55px}
-  
   .brand-header{display:flex;flex-direction:column;align-items:center;margin-bottom:16px;opacity:.92}
-  .brand-logo-img{max-height:62px;width:auto;object-fit:contain;margin-bottom:6px}
   .brand-fallback{font-family:Georgia,"Times New Roman",serif;font-size:1rem;letter-spacing:4px;text-transform:uppercase;color:#3a2818;font-weight:600}
-  .brand-divider{width:32px;height:1px;background:#c5b8a5;margin:6px auto 0}
-
+  .brand-divider{width:32px;height:1px;background:#c5b8a5;margin:8px auto 0}
   h1{font-size:1.35rem;margin-bottom:4px;text-align:center;font-weight:700;letter-spacing:-.2px}
   p.subtitle{font-size:.84rem;color:#6b5e4f;margin-bottom:16px;text-align:center}
-  
   .preview-wrapper{position:relative;width:100%;max-width:420px;aspect-ratio:3/4;border-radius:18px;overflow:hidden;box-shadow:0 12px 28px rgba(44,36,27,.14);background:#e5dec9;margin-bottom:14px}
   .product-bg{width:100%;height:100%;object-fit:cover;display:block}
   .logo-zone{position:absolute;width:13.5%;height:9.5%;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;mix-blend-mode:multiply;opacity:.92;overflow:hidden}
@@ -31,58 +27,47 @@
   .coco-10{top:81.8%;left:89.2%;width:9%;--rot:-5deg}
   .logo-text{font-size:.54rem;font-weight:900;color:#210e04;letter-spacing:.4px;text-transform:uppercase;word-break:break-word;line-height:1.05;text-shadow:0 0 1.5px rgba(105,48,10,.85),0 0 3.5px rgba(168,88,22,.55),0 1px 0 rgba(255,245,225,.45)}
   .logo-img{max-width:100%;max-height:100%;object-fit:contain;display:none;filter:sepia(100%) hue-rotate(342deg) saturate(450%) brightness(32%) contrast(140%) drop-shadow(0 0 1.5px rgba(130,65,18,.7))}
-  
   .badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:420px;margin-bottom:18px}
   .badge{background:#eae3d5;color:#3a2818;font-size:.72rem;font-weight:600;letter-spacing:.3px;padding:5px 12px;border-radius:20px;text-transform:uppercase}
-  
   .card{width:100%;max-width:420px;background:#fff;padding:18px;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.04);display:flex;flex-direction:column;gap:14px;margin-bottom:14px}
   .card-title{font-size:.98rem;font-weight:700;color:#2c241b;border-bottom:1px solid #efeae1;padding-bottom:9px;letter-spacing:.2px}
   label{font-size:.82rem;font-weight:600;margin-bottom:5px;display:block;color:#3d3226}
   input[type="text"],input[type="date"],select{width:100%;padding:11px 12px;border:1px solid #dcd5c9;border-radius:10px;font-size:.95rem;outline:none;background:#fff;color:#2c241b}
-  
-  .upload-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;background:#f4f0e8;color:#3a2312;border-radius:10px;font-weight:600;font-size:.88rem;cursor:pointer;border:1px dashed #b5a895;transition:.15s}
-  .upload-btn:active{background:#e8e1d4}
+  .upload-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;background:#f4f0e8;color:#3a2312;border-radius:10px;font-weight:600;font-size:.88rem;cursor:pointer;border:1px dashed #b5a895}
   input[type="file"]{display:none}
   .micro-hint{font-size:.72rem;color:#857766;margin-top:6px;text-align:center}
-  
   .row{display:flex;gap:10px}.row>div{flex:1}
   input[type="range"]{width:100%;accent-color:#4a321d;margin-top:6px}
-  
   .tip-text{font-size:.76rem;color:#5c4f42;background:#f7f4ed;padding:10px 12px;border-radius:10px;line-height:1.42;border-left:2px solid #b5a895}
-  
   .pkg-card{border:1.5px solid #e6dfd3;border-radius:13px;padding:14px;cursor:pointer;transition:.15s;background:#fcfbf9}
   .pkg-card.active{border-color:#4a321d;background:#f5efe4}
   .pkg-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
   .pkg-name{font-weight:700;font-size:.95rem;color:#2c241b}
-  
   .pkg-price{font-weight:700;font-size:.86rem;background:#e8decb;color:#4a321d;padding:3px 9px;border-radius:6px;transition:.25s}
   .pkg-price.tier-green{background:#e2efe5;color:#255731}
-  .pkg-price.tier-gold{background:#f5ebd1;color:#7a5214}
+  .pkg-price.tier-gold{background:#255731;color:#ffffff}
   .pkg-desc{font-size:.8rem;color:#5c4f42;line-height:1.4}
-
-  .vol-badge{display:none;font-size:.73rem;font-weight:600;padding:5px 10px;border-radius:8px;margin-top:7px;text-align:center;transition:.25s}
+  .vol-badge{display:none;font-size:.73rem;font-weight:600;padding:5px 10px;border-radius:8px;margin-top:7px;text-align:center}
   .vol-badge.tier-green{background:#e2efe5;color:#255731}
-  .vol-badge.tier-gold{background:#f5ebd1;color:#7a5214}
-  
+  .vol-badge.tier-gold{background:#255731;color:#ffffff}
+  .stamp-group{display:flex;flex-direction:column;gap:7px}
+  .stamp-opt{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1.5px solid #e6dfd3;border-radius:10px;cursor:pointer;background:#fcfbf9;font-size:.82rem}
+  .stamp-opt.active{border-color:#4a321d;background:#f5efe4;font-weight:600}
+  .stamp-tag{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:6px;background:#e8decb;color:#4a321d}
+  .stamp-tag.free{background:#e2efe5;color:#255731}
   .addon-box{display:flex;align-items:flex-start;gap:10px;background:#f7f4ed;padding:11px 12px;border-radius:10px;font-size:.81rem;cursor:pointer;line-height:1.4;color:#3d3226}
   .addon-box input{width:17px;height:17px;margin-top:2px;accent-color:#4a321d}
-  
-  .quote-summary{background:#2c241b;color:#fff;padding:16px;border-radius:13px;display:flex;justify-content:space-between;align-items:center}
-  .quote-details{font-size:.78rem;color:#dcd3c6;line-height:1.4}
-  .quote-total{font-size:1.18rem;font-weight:700;color:#fff;text-align:right;letter-spacing:.3px}
-  
-  .wa-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:14px;background:#2c241b;color:#fff;border:none;border-radius:12px;font-size:.95rem;font-weight:600;letter-spacing:.3px;cursor:pointer;box-shadow:0 4px 14px rgba(44,36,27,.2);transition:.15s}
-  .wa-btn:active{opacity:.9}
+  .quote-summary{background:#2c241b;color:#fff;padding:16px;border-radius:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .quote-details{font-size:.77rem;color:#dcd3c6;line-height:1.42}
+  .quote-total{font-size:1.18rem;font-weight:700;color:#fff;text-align:right;white-space:nowrap}
+  .wa-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:14px;background:#255731;color:#fff;border:none;border-radius:12px;font-size:.95rem;font-weight:600;letter-spacing:.3px;cursor:pointer;box-shadow:0 4px 14px rgba(37,87,49,.24)}
   .note-foot{font-size:.72rem;color:#7a6d5f;text-align:center;line-height:1.45}
   .reset-btn{background:none;border:none;color:#8c7b68;font-size:.78rem;text-decoration:underline;cursor:pointer;align-self:center}
 </style>
 </head>
 <body>
-
   <header class="brand-header">
-    <!-- Replace logo-bahacoco.png below if your uploaded file has a different name -->
-    <img class="brand-logo-img" src="logo-bahacoco.png" alt="Bahá Coco" onerror="this.style.display='none';document.getElementById('brand-text-fallback').style.display='block';" />
-    <div id="brand-text-fallback" class="brand-fallback" style="display:none;">BAHÁ COCO</div>
+    <div class="brand-fallback">BAHÁ COCO</div>
     <div class="brand-divider"></div>
   </header>
 
@@ -102,6 +87,7 @@
     <div class="logo-zone coco-9"><div class="logo-text">TU LOGO</div><img class="logo-img" /></div>
     <div class="logo-zone coco-10"><div class="logo-text">TU LOGO</div><img class="logo-img" /></div>
   </div>
+
   <div class="badges">
     <span class="badge">Grabado a Fuego</span>
     <span class="badge">Coco Tierno Frío</span>
@@ -164,6 +150,24 @@
 
     <div class="tip-text"><strong>Recomendación:</strong> Si somos la bebida de bienvenida en la entrada, calcula <strong>1 coco por invitado</strong> (o el 80% si estamos junto a la barra libre).</div>
 
+    <div>
+      <label>Tipo de Grabado</label>
+      <div class="stamp-group">
+        <div class="stamp-opt active" data-stamp="custom">
+          <span>Sello personalizado</span>
+          <span class="stamp-tag" id="custom-stamp-tag">+$1,100 (Gratis en 100+)</span>
+        </div>
+        <div class="stamp-opt" data-stamp="house">
+          <span>Sellos de la casa</span>
+          <span class="stamp-tag free">Gratis</span>
+        </div>
+        <div class="stamp-opt" data-stamp="none">
+          <span>Natural</span>
+          <span class="stamp-tag free">Sin costo</span>
+        </div>
+      </div>
+    </div>
+
     <label class="addon-box">
       <input type="checkbox" id="fruit-addon" />
       <span><strong>+ Complemento de fruta fresca:</strong> Jícama, pepino y piña para acompañar con barra de limón y salsas (se cotiza según cantidad).</span>
@@ -171,7 +175,7 @@
 
     <label class="addon-box">
       <input type="checkbox" id="bar-addon" />
-      <span><strong>+ Requiero barra / mesa física:</strong> Nuestros servicios incluyen tronco natural y herramientas artesanales sobre la mesa o barra del venue. Marca aquí si necesitas que cotizemos mobiliario adicional.</span>
+      <span><strong>+ Barra de exhibición:</strong> Llevamos mesa básica de apoyo; marca aquí si requieres barra estética o mobiliario especial (se cotiza aparte).</span>
     </label>
 
     <div>
@@ -181,23 +185,24 @@
 
     <div class="quote-summary">
       <div class="quote-details">
-        <div id="selected-pkg-label">Coco Listo • 80 cocos</div>
+        <div id="selected-pkg-label">Coco Listo • 80 cocos ($165 c/u)</div>
+        <div id="stamp-summary-line">Sello personalizado (+$1,100)</div>
         <div>Incluye popote de agave biodegradable</div>
       </div>
-      <div class="quote-total" id="total-price">$13,200 MXN</div>
+      <div class="quote-total" id="total-price">$14,300 MXN</div>
     </div>
 
     <button class="wa-btn" id="wa-btn">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2c-5.52 0-10 4.48-10 10 0 1.76.46 3.48 1.34 5l-1.42 5.18 5.31-1.39c1.47.8 3.11 1.22 4.77 1.22 5.52 0 10-4.48 10-10s-4.48-10-10-10zm5.83 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.07-1.13.1-1.83-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
       <span>Enviar Diseño y Cotización por WhatsApp</span>
     </button>
-    <p class="note-foot">*Tarifas públicas estimadas en MXN. El venue o cliente aporta la barra o mesa base de exhibición; nosotros llevamos tronco natural, machete y herramientas artesanales. Adaptamos uniformes según tu evento.</p>
+    <p class="note-foot">*Adaptamos uniformes del staff y estética del montaje según la temática de tu evento (se cotiza aparte).</p>
   </div>
-
 <script>
-  const textInput=document.getElementById("text-input"),fontSelect=document.getElementById("font-select"),sizeSlider=document.getElementById("size-slider"),fileInput=document.getElementById("file-input"),resetBtn=document.getElementById("reset-btn"),zones=document.querySelectorAll(".logo-zone"),texts=document.querySelectorAll(".logo-text"),imgs=document.querySelectorAll(".logo-img"),pkgCards=document.querySelectorAll(".pkg-card"),qtySlider=document.getElementById("qty-slider"),qtyDisplay=document.getElementById("qty-display"),volBadge=document.getElementById("vol-badge"),fruitAddon=document.getElementById("fruit-addon"),barAddon=document.getElementById("bar-addon"),eventDate=document.getElementById("event-date"),selectedPkgLabel=document.getElementById("selected-pkg-label"),totalPrice=document.getElementById("total-price"),waBtn=document.getElementById("wa-btn");
+  const textInput=document.getElementById("text-input"),fontSelect=document.getElementById("font-select"),sizeSlider=document.getElementById("size-slider"),fileInput=document.getElementById("file-input"),resetBtn=document.getElementById("reset-btn"),zones=document.querySelectorAll(".logo-zone"),texts=document.querySelectorAll(".logo-text"),imgs=document.querySelectorAll(".logo-img"),pkgCards=document.querySelectorAll(".pkg-card"),qtySlider=document.getElementById("qty-slider"),qtyDisplay=document.getElementById("qty-display"),volBadge=document.getElementById("vol-badge"),stampOpts=document.querySelectorAll(".stamp-opt"),customStampTag=document.getElementById("custom-stamp-tag"),fruitAddon=document.getElementById("fruit-addon"),barAddon=document.getElementById("bar-addon"),eventDate=document.getElementById("event-date"),selectedPkgLabel=document.getElementById("selected-pkg-label"),stampSummaryLine=document.getElementById("stamp-summary-line"),totalPrice=document.getElementById("total-price"),waBtn=document.getElementById("wa-btn");
   const WHATSAPP_NUMBER="526241131775";
   let activeCard=document.querySelector(".pkg-card.active");
+  let stampType="custom";
   let lastTier=1;
 
   function updateTransforms(s=1){zones.forEach(z=>{const r=getComputedStyle(z).getPropertyValue("--rot").trim()||"0deg";z.style.transform=`translate(-50%,-50%) rotate(${r}) scale(${s})`})}
@@ -216,20 +221,15 @@
       const unitPrice=currentTier===3?Number(card.dataset.p3):currentTier===2?Number(card.dataset.p2):Number(card.dataset.p1);
       priceBadge.textContent=`$${unitPrice} MXN`;
       priceBadge.classList.remove("tier-green","tier-gold");
-      if(currentTier===3){
-        priceBadge.classList.add("tier-gold");
-      }else if(currentTier===2){
-        priceBadge.classList.add("tier-green");
-      }
+      if(currentTier===3)priceBadge.classList.add("tier-gold");
+      else if(currentTier===2)priceBadge.classList.add("tier-green");
     });
 
     volBadge.classList.remove("tier-green","tier-gold");
     if(currentTier===3){
       volBadge.style.display="block";
       volBadge.classList.add("tier-gold");
-      volBadge.textContent=q>=300
-        ?"Tarifa VIP por volumen aplicada • Incluye staff adicional y logística coordinada"
-        :"Tarifa VIP por volumen aplicada (200+ piezas)";
+      volBadge.textContent=q>=300?"Tarifa VIP por volumen • Incluye staff adicional y logística":"Tarifa VIP por volumen aplicada (200+ piezas)";
     }else if(currentTier===2){
       volBadge.style.display="block";
       volBadge.classList.add("tier-green");
@@ -238,11 +238,29 @@
       volBadge.style.display="none";
     }
 
+    let stampCost=0;
+    let stampText="Natural";
+    if(q>=100){
+      customStampTag.textContent="Gratis (Incluido)";
+      customStampTag.classList.add("free");
+    }else{
+      customStampTag.textContent="+$1,100 (Gratis en 100+)";
+      customStampTag.classList.remove("free");
+    }
+
+    if(stampType==="custom"){
+      stampCost=q>=100?0:1100;
+      stampText=q>=100?"Sello personalizado: Gratis (Incluido)":"Sello personalizado (+$1,100)";
+    }else if(stampType==="house"){
+      stampText="Sellos de la casa (Enviar catálogo por WhatsApp)";
+    }
+
     const currentUnit=currentTier===3?Number(activeCard.dataset.p3):currentTier===2?Number(activeCard.dataset.p2):Number(activeCard.dataset.p1);
-    const total=(currentUnit*q).toLocaleString();
+    const total=((currentUnit*q)+stampCost).toLocaleString();
 
     qtyDisplay.textContent=`${q} cocos`;
     selectedPkgLabel.textContent=`${activeCard.dataset.name} • ${q} cocos ($${currentUnit} c/u)`;
+    stampSummaryLine.textContent=stampText;
     totalPrice.textContent=`$${total} MXN`;
   }
 
@@ -252,6 +270,13 @@
     pkgCards.forEach(x=>x.classList.remove("active"));
     c.classList.add("active");
     activeCard=c;
+    updateQuote(false);
+  }));
+
+  stampOpts.forEach(opt=>opt.addEventListener("click",()=>{
+    stampOpts.forEach(x=>x.classList.remove("active"));
+    opt.classList.add("active");
+    stampType=opt.dataset.stamp;
     updateQuote(false);
   }));
 
@@ -265,9 +290,9 @@
   waBtn.addEventListener("click",()=>{
     const brand=textInput.value.trim()||"Logo personalizado (imagen)",
     fStr=fruitAddon.checked?"\n• Extra: Complemento de fruta fresca":"",
-    bStr=barAddon.checked?"\n• Mobiliario: Requiero cotización de barra/mesa física":"",
+    bStr=barAddon.checked?"\n• Mobiliario: Requiero cotización de barra estética":"",
     dt=eventDate.value?`\n• Fecha: ${eventDate.value}`:"",
-    msg=`Hola Bahá Coco, me gustaría cotizar cocos personalizados:\n• Marca/Texto: ${brand}\n• Experiencia: ${activeCard.dataset.name}\n• Cantidad: ${qtySlider.value} cocos\n• Estimado: ${totalPrice.textContent}${fStr}${bStr}${dt}`,
+    msg=`Hola Bahá Coco, me gustaría cotizar cocos personalizados:\n• Marca/Texto: ${brand}\n• Experiencia: ${activeCard.dataset.name}\n• Cantidad: ${qtySlider.value} cocos\n• Grabado: ${stampSummaryLine.textContent}\n• Estimado: ${totalPrice.textContent}${fStr}${bStr}${dt}`,
     s=String.fromCharCode(47);
     window.location.href="https:"+s+s+"wa.me"+s+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);
   });
