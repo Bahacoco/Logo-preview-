@@ -7,10 +7,10 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   body{background:#f7f5f0;color:#2c241b;display:flex;flex-direction:column;align-items:center;padding:24px 14px 55px}
-  .brand-header{display:flex;flex-direction:column;align-items:center;margin-bottom:16px;opacity:.92}
-  .brand-fallback{font-family:Georgia,"Times New Roman",serif;font-size:1rem;letter-spacing:4px;text-transform:uppercase;color:#3a2818;font-weight:600}
-  .brand-divider{width:32px;height:1px;background:#c5b8a5;margin:8px auto 0}
-  h1{font-size:1.35rem;margin-bottom:4px;text-align:center;font-weight:700;letter-spacing:-.2px}
+  .brand-header{display:flex;flex-direction:column;align-items:center;margin-bottom:16px;opacity:.95}
+  .brand-fallback{font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;letter-spacing:4px;text-transform:uppercase;color:#1b4d30;font-weight:700}
+  .brand-divider{width:32px;height:1px;background:#1b4d30;opacity:.4;margin:8px auto 0}
+  h1{font-size:1.35rem;margin-bottom:4px;text-align:center;font-weight:700;letter-spacing:-.2px;color:#3a2818}
   p.subtitle{font-size:.84rem;color:#6b5e4f;margin-bottom:16px;text-align:center}
   .preview-wrapper{position:relative;width:100%;max-width:420px;aspect-ratio:3/4;border-radius:18px;overflow:hidden;box-shadow:0 12px 28px rgba(44,36,27,.14);background:#e5dec9;margin-bottom:14px}
   .product-bg{width:100%;height:100%;object-fit:cover;display:block}
@@ -21,10 +21,10 @@
   .coco-4{top:67.8%;left:26.2%;width:8.6%;--rot:7deg}
   .coco-5{top:67.2%;left:49.5%;--rot:3deg}
   .coco-6{top:68.5%;left:73.5%;--rot:-2deg}
-  .coco-7{top:83.2%;left:13%;width:8.2%;--rot:-6deg}
+  .coco-7{top:83.2%;left:11.2%;width:8.2%;--rot:-6deg}
   .coco-8{top:82%;left:38.5%;--rot:-4deg}
   .coco-9{top:82.5%;left:63%;--rot:-5deg}
-  .coco-10{top:81.8%;left:89.2%;width:9%;--rot:-5deg}
+  .coco-10{top:81.8%;left:91%;width:9%;--rot:-5deg}
   .logo-text{font-size:.54rem;font-weight:900;color:#210e04;letter-spacing:.4px;text-transform:uppercase;word-break:break-word;line-height:1.05;text-shadow:0 0 1.5px rgba(105,48,10,.85),0 0 3.5px rgba(168,88,22,.55),0 1px 0 rgba(255,245,225,.45)}
   .logo-img{max-width:100%;max-height:100%;object-fit:contain;display:none;filter:sepia(100%) hue-rotate(342deg) saturate(450%) brightness(32%) contrast(140%) drop-shadow(0 0 1.5px rgba(130,65,18,.7))}
   .badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:420px;margin-bottom:18px}
@@ -289,10 +289,11 @@
 
   waBtn.addEventListener("click",()=>{
     const brand=textInput.value.trim()||"Logo personalizado (imagen)",
+    brandLine=stampType==="custom"?`\n• Marca/Texto: ${brand}`:"",
     fStr=fruitAddon.checked?"\n• Extra: Complemento de fruta fresca":"",
     bStr=barAddon.checked?"\n• Mobiliario: Requiero cotización de barra estética":"",
     dt=eventDate.value?`\n• Fecha: ${eventDate.value}`:"",
-    msg=`Hola Bahá Coco, me gustaría cotizar cocos personalizados:\n• Marca/Texto: ${brand}\n• Experiencia: ${activeCard.dataset.name}\n• Cantidad: ${qtySlider.value} cocos\n• Grabado: ${stampSummaryLine.textContent}\n• Estimado: ${totalPrice.textContent}${fStr}${bStr}${dt}`,
+    msg=`Hola Bahá Coco, me gustaría cotizar un pedido de cocos:${brandLine}\n• Experiencia: ${activeCard.dataset.name}\n• Cantidad: ${qtySlider.value} cocos\n• Grabado: ${stampSummaryLine.textContent}\n• Estimado: ${totalPrice.textContent}${fStr}${bStr}${dt}`,
     s=String.fromCharCode(47);
     window.location.href="https:"+s+s+"wa.me"+s+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);
   });
